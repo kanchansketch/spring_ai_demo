@@ -3,7 +3,6 @@ package in.reinventing.spring_ai_demo.service;
 import in.reinventing.spring_ai_demo.model.ChatRequest;
 import in.reinventing.spring_ai_demo.model.ChatResponse;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.stereotype.Service;
 

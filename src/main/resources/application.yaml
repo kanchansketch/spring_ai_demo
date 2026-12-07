@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: spring_ai_demo
+  ai:
+    openai:
+          api-key: ${OPENROUTER_API_KEY}
+          base-url: https://openrouter.ai/api/v1
+          chat:
+            options:
+              model: openrouter/free
+              temperature: 1

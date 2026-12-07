@@ -3,6 +3,8 @@ package in.reinventing.spring_ai_demo.service;
 import in.reinventing.spring_ai_demo.model.ChatRequest;
 import in.reinventing.spring_ai_demo.model.ChatResponse;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor;
+import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,8 +17,13 @@ public class ChatService {
     }
 
     public ChatResponse chat(ChatRequest request){
-        return this.chatClient.prompt().system("""
-                You are a Technical Expert that answer in what, How, When, Pros, Cons format with 4-5 line max for each.
-                """).user(request.message()).call().entity(ChatResponse.class);
+        System.out.println("BEFORE -> id=" + request.conversationId() + ", msg=" + request.message());
+        ChatResponse response = this.chatClient.prompt()
+                .user(request.message())
+                .advisors(SessionAdvisors.session(request.conversationId()))
+                .call()
+                .entity(ChatResponse.class);
+        System.out.println("AFTER  -> id=" + request.conversationId() + ", resp=" + response);
+        return response;
     }
 }
